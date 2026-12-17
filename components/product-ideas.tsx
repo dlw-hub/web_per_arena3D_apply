@@ -33,7 +33,7 @@ const ideas = [
 function AssistantPreview() {
   return (
     <div className="concept-window assistant-concept">
-      <div className="concept-toolbar"><span><Bot size={19} /> S4 Assistant</span><span className="concept-online"><span className="signal-dot" /> Online</span></div>
+      <div className="concept-toolbar"><span><Bot size={19} /> AI Assistant</span><span className="concept-online"><span className="signal-dot" /> Online</span></div>
       <div className="concept-chat"><div className="concept-user">Summarize today&apos;s support requests.</div><div className="concept-bot"><Sparkles size={19} /><div><p>Here&apos;s today&apos;s overview.</p><div className="concept-metrics"><div><strong>3</strong><span>Billing</span></div><div><strong>2</strong><span>Technical</span></div><div><strong>1</strong><span>Account</span></div></div><p className="concept-note">The billing requests are the largest group.</p></div></div></div>
     </div>
   );
@@ -66,7 +66,7 @@ export default function ProductIdeas({ onChooseService }: { onChooseService: (se
   return (
     <section className="section product-section" id="product-ideas">
       <div className="shell">
-        <div className="section-heading"><div><div className="eyebrow section-eyebrow"><span /> APPLICATION &amp; MARKETPLACE CONCEPTS</div><h2>From AI ideas<br />to real products.</h2></div><p>Explore a few of the kinds of intelligent software and digital platforms we can help you develop.</p></div>
+        <div className="section-heading"><div><div className="eyebrow section-eyebrow"><span /> APPLICATION &amp; MARKETPLACE CONCEPTS</div><h2>From AI ideas<br />to real products.</h2></div><p>Explore a few of the intelligent software and digital platform concepts I&apos;m interested in developing.</p></div>
         <div className="product-tabs" aria-label="Explore product concepts">
           {ideas.map((item, index) => { const Icon = item.icon; return <button key={item.name} type="button" className={activeIdea === index ? 'product-tab product-tab-active' : 'product-tab'} aria-pressed={activeIdea === index} onClick={() => setActiveIdea(index)}><Icon size={19} strokeWidth={1.7} /> {item.name}</button>; })}
         </div>

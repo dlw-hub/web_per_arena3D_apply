@@ -98,7 +98,7 @@ export default function AiFuture({ onChooseService }: { onChooseService: (servic
           <div className="future-detail-intro"><span className="future-detail-icon"><ActiveIcon size={28} strokeWidth={1.65} /></span><h3>{pathway.name}</h3><p>{pathway.description}</p></div>
           <div className="future-insight"><span className="sample-label">CURRENT RESEARCH SIGNAL</span><p>{pathway.signal}</p><a href={pathway.href} target="_blank" rel="noopener noreferrer" className="future-source">{pathway.source} <ArrowUpRight size={14} /></a></div>
           <div className="future-insight"><span className="sample-label">LONGER-TERM OPPORTUNITY</span><p>{pathway.opportunity}</p></div>
-          <div className="future-relevance"><div><span className="sample-label">WHERE S4-TECH CAN CONTRIBUTE</span><p>{pathway.relevance}</p></div><a className="text-link" href="#contact" onClick={() => onChooseService(pathway.service)}>Explore a project <ArrowRight size={16} /></a></div>
+          <div className="future-relevance"><div><span className="sample-label">WHERE I CAN CONTRIBUTE</span><p>{pathway.relevance}</p></div><a className="text-link" href="#contact" onClick={() => onChooseService(pathway.service)}>Explore a project <ArrowRight size={16} /></a></div>
         </div>
       </div>
     </section>

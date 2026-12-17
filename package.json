@@ -1,8 +1,8 @@
 {
-  "name": "s4-tech",
+  "name": "darren-portfolio",
   "version": "1.0.0",
   "private": true,
-  "description": "S4-Tech company website",
+  "description": "Darren's personal AI and software engineering portfolio",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
