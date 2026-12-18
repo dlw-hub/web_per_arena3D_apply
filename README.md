@@ -20,9 +20,11 @@ npm run start
 
 ## Contact inquiries
 
-Copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_CONTACT_EMAIL` to the portfolio's contact address. Restart the development server or rebuild for production.
+The contact form sends messages directly through the Next.js `/api/contact` endpoint using SMTP. The public contact address is configured through `NEXT_PUBLIC_CONTACT_EMAIL`, and the server sends to `CONTACT_TO_EMAIL` with the visitor's address as the reply-to address.
 
-Visitors can prepare an inquiry and open their email application with the message prefilled. They can also copy or download the inquiry to share manually. Until an address is configured, the form offers the copy and download options.
+For Gmail, enable 2-Step Verification and create an app password at [Google App Passwords](https://myaccount.google.com/apppasswords). Set `CONTACT_SMTP_USER` to the sending Gmail address and paste the app password privately into `CONTACT_SMTP_PASSWORD` in `.env.local`. Keep these SMTP settings server-side. The default SMTP host, port, and secure settings are `smtp.gmail.com`, `465`, and `true`. Restart the dev server or configure the same variables on the production host and redeploy.
+
+The form validates submitted fields, rejects obvious spam submissions, shows a sending status, and confirms success only after the SMTP server accepts the message.
 
 ## Recommendations
 

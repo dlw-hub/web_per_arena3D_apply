@@ -4,8 +4,8 @@ import { useEffect, useState, type FormEvent } from 'react';
 import Image from 'next/image';
 import {
   ArrowDownRight, ArrowRight, ArrowUpRight, Braces, BrainCircuit, Check, ChevronDown,
-  BarChart3, CircleDot, Code2, Copy, Database, Download, Layers3, Menu, MessageSquare, Network,
-  ShieldCheck, Tags, Workflow, X,
+  BarChart3, CircleDot, Code2, Database, Layers3, LoaderCircle, Menu, MessageSquare, Network,
+  Send, ShieldCheck, Tags, Workflow, X,
 } from 'lucide-react';
 import TrainingLab from '../components/training-lab';
 import ProductIdeas from '../components/product-ideas';
@@ -91,9 +91,8 @@ export default function Home() {
   const [activeSection, setActiveSection] = useState('');
   const [selectedService, setSelectedService] = useState('');
   const [expandedService, setExpandedService] = useState<number | null>(null);
-  const [brief, setBrief] = useState('');
-  const [copied, setCopied] = useState(false);
-  const [copyFailed, setCopyFailed] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [submission, setSubmission] = useState<{ kind: 'success' | 'error'; message: string } | null>(null);
   const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL;
 
   useEffect(() => {
@@ -129,26 +128,35 @@ export default function Home() {
 
   function chooseService(service: string) {
     setSelectedService(service);
-    setBrief('');
+    setSubmission(null);
   }
 
-  function prepareInquiry(event: FormEvent<HTMLFormElement>) {
+  async function sendInquiry(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const data = new FormData(event.currentTarget);
-    const message = `Hello Darren,\n\nI'd like to discuss a project.\n\nName: ${data.get('name')}\nEmail: ${data.get('email')}\nInterested in: ${data.get('service')}\n\n${data.get('message')}\n\nThank you!`;
-    setBrief(message);
-    setCopied(false);
-    setCopyFailed(false);
-  }
-
-  async function copyBrief() {
+    if (sending) return;
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    setSending(true);
+    setSubmission(null);
     try {
-      await navigator.clipboard.writeText(brief);
-      setCopied(true);
-      setCopyFailed(false);
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(Object.fromEntries(data)),
+      });
+      const result = await response.json().catch(() => null);
+      if (!response.ok) {
+        setSubmission({ kind: 'error', message: result?.message || 'Your message could not be sent. Please try again.' });
+        return;
+      }
+
+      form.reset();
+      setSelectedService('');
+      setSubmission({ kind: 'success', message: result?.message || 'Your message has been sent. Thank you!' });
     } catch {
-      setCopied(false);
-      setCopyFailed(true);
+      setSubmission({ kind: 'error', message: 'Your message could not be sent. Please check your connection and try again.' });
+    } finally {
+      setSending(false);
     }
   }
 
@@ -332,12 +340,13 @@ export default function Home() {
       <section className="section contact-section" id="contact">
         <div className="shell contact-grid">
           <div className="contact-copy"><div className="eyebrow section-eyebrow"><span /> LET&apos;S CONNECT</div><h2>Let&apos;s build<br />what&apos;s <span>next.</span></h2><p>Have an AI training initiative, an application idea, or a marketplace you want to bring to life? I&apos;d love to hear about it.</p><div className="contact-status"><span className="signal-dot" /> Open to new collaborations</div>{contactEmail && <a href={`mailto:${contactEmail}`} className="text-link contact-email">{contactEmail} <ArrowUpRight size={17} /></a>}</div>
-          <form className="contact-form" onSubmit={prepareInquiry} onChange={() => setBrief('')}>
-            <div className="form-row"><label>Your name<input autoComplete="name" name="name" required placeholder="Jane Smith" /></label><label>Email address<input type="email" autoComplete="email" name="email" required placeholder="jane@company.com" /></label></div>
-            <label>What are you interested in?<span className="select-wrap"><select name="service" required value={selectedService} onChange={(event) => chooseService(event.target.value)}><option value="" disabled>Select a service</option>{services.map((service) => <option key={service.title}>{service.title}</option>)}<option>Other collaboration</option></select><ChevronDown size={17} /></span></label>
-            <label>Tell me about your project<textarea name="message" rows={4} required placeholder="A little about what you're building…" /></label>
-            <button className="button button-primary form-submit" type="submit">Prepare inquiry <ArrowUpRight size={19} /></button>
-            {brief && <div className="inquiry-result" role="status"><p>Your inquiry is ready. {contactEmail ? 'Open your email app to send it to me.' : 'Copy or download it to share with me.'}</p><textarea aria-label="Prepared inquiry" readOnly value={brief} rows={5} /><div className="inquiry-actions">{contactEmail && <a className="text-link" href={`mailto:${contactEmail}?subject=${encodeURIComponent('Project inquiry for Darren')}&body=${encodeURIComponent(brief)}`}>Open email <ArrowUpRight size={16} /></a>}<button className="copy-button" type="button" onClick={copyBrief}>{copied ? <Check size={16} /> : <Copy size={16} />}{copied ? 'Copied' : 'Copy inquiry'}</button><a className="copy-button" download="darren-inquiry.txt" href={`data:text/plain;charset=utf-8,${encodeURIComponent(brief)}`}><Download size={16} /> Download</a></div>{copyFailed && <p className="copy-feedback">Select the text above to copy the inquiry manually, or download it.</p>}</div>}
+          <form className="contact-form" onSubmit={sendInquiry} onChange={() => setSubmission(null)} aria-busy={sending}>
+            <div className="form-row"><label>Your name<input autoComplete="name" name="name" required maxLength={100} disabled={sending} placeholder="Jane Smith" /></label><label>Email address<input type="email" autoComplete="email" name="email" required maxLength={254} disabled={sending} placeholder="jane@company.com" /></label></div>
+            <label>What are you interested in?<span className="select-wrap"><select name="service" required value={selectedService} disabled={sending} onChange={(event) => chooseService(event.target.value)}><option value="" disabled>Select a service</option>{services.map((service) => <option key={service.title}>{service.title}</option>)}<option>Other collaboration</option></select><ChevronDown size={17} /></span></label>
+            <label>Tell me about your project<textarea name="message" rows={4} required maxLength={5000} disabled={sending} placeholder="A little about what you're building…" /></label>
+            <div className="contact-honeypot" aria-hidden="true"><label>Website<input name="website" autoComplete="off" tabIndex={-1} /></label></div>
+            <button className="button button-primary form-submit" type="submit" disabled={sending}>{sending ? 'Sending message…' : 'Send message'} {sending ? <LoaderCircle className="send-spinner" size={19} /> : <Send size={18} />}</button>
+            {submission && <div className={`contact-feedback contact-feedback-${submission.kind}`} role={submission.kind === 'error' ? 'alert' : 'status'}>{submission.kind === 'success' && <Check size={20} />}<p>{submission.message}</p></div>}
           </form>
         </div>
       </section>
