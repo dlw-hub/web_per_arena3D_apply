@@ -24,6 +24,10 @@ Copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_CONTACT_EMAIL` to the p
 
 Visitors can prepare an inquiry and open their email application with the message prefilled. They can also copy or download the inquiry to share manually. Until an address is configured, the form offers the copy and download options.
 
+## Recommendations
+
+The recommendations section uses fictional example names, professional roles, and quotes. The six square photographic-style avatars in `public/avatars/` were generated with the built-in image generation tool from prompts describing invented, casually professional adult collaborators with natural expressions, realistic lighting, centered composition, and no branding. Replace the sample profiles in `components/recommendations.tsx` with actual recommendations when available.
+
 ## Website address
 
 Set `NEXT_PUBLIC_SITE_URL` in `.env.local` to the full public website URL when the site is deployed. This enables the canonical URL and the social sharing image in the page metadata.
@@ -51,6 +55,8 @@ Each prompt used the previous hobby artwork as a scene reference and Darren's ho
 The latest gallery uses `public/hobby-tennis-cap.webp`, edited with the built-in image generation tool to remove Darren's glasses and add a backwards black baseball cap while preserving the tennis scene, pose, and likeness. The photography card uses `public/hobby-photography-original.webp`, the high-resolution matching crop of Darren's submitted camera photograph.
 
 The coding card uses `public/hobby-coding-workspace.webp`, edited with the built-in image generation tool to recreate the ordinary indoor workspace in Darren's coding photograph: a wooden desk, neutral wall, laptop, phone and charging cable, natural light, and the same coding pose and likeness.
+
+The updated coding image, `public/hobby-coding-dual-monitors.webp`, was created with the built-in image generation tool using Darren's workstation-style reference. The final prompt specified one laptop, two mounted external monitors, one separate keyboard, a warm wood desk and wall, networking equipment, loose cables and naturally untidy desk clutter, and preservation of Darren's appearance and coding pose in a panoramic composition.
 
 Image prompt:
 

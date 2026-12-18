@@ -44,7 +44,7 @@ export default function ModelLandscape() {
     <section className="model-landscape" id="ai-models" aria-labelledby="models-title">
       <div className="platforms-heading model-heading">
         <div><div className="eyebrow section-eyebrow"><span /> THE AI MODEL LANDSCAPE</div><h3 id="models-title">The intelligence shaping tomorrow.</h3></div>
-        <div className="model-heading-description"><p>Explore current AI models that illustrate advances in software development, reasoning, and multimodal evaluation.</p><span className="model-date">Verified December 17, 2026</span></div>
+        <p>Explore current AI models that illustrate advances in software development, reasoning, and multimodal evaluation.</p>
       </div>
       <div className="models-grid">
         {models.map((model) => {
