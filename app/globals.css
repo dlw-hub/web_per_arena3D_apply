@@ -50,6 +50,12 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .hero-gradient { color: #7195ff; background: linear-gradient(100deg, #9ac0ff 0%, #577fff 55%, #7596ff 100%); background-clip: text; -webkit-text-fill-color: transparent; }
 .hero-copy > p { font-size: 16px; line-height: 1.85; color: #aab4c8; max-width: 525px; margin: 0 0 33px; font-weight: 450; }
 .hero-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.profile-links { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.profile-link { display: inline-flex; align-items: center; gap: 8px; min-height: 39px; padding: 9px 12px; border: 1px solid #2c3a53; border-radius: 7px; background: #111929b3; color: #c0cde6; font-size: 12px; font-weight: 700; white-space: nowrap; transition: background .2s, color .2s, border-color .2s; }
+.profile-link svg { color: #91acff; flex-shrink: 0; }
+.profile-link .profile-link-arrow { color: #8191b0; }
+.profile-link[aria-disabled='true'] { cursor: default; }
+a.profile-link:hover { color: #fff; background: #182747; border-color: #6587ff; }
 .button { border-radius: 7px; min-height: 52px; display: inline-flex; justify-content: center; align-items: center; gap: 19px; padding: 13px 21px; font-size: 13px; font-weight: 800; transition: background .2s, border-color .2s, transform .2s, box-shadow .2s; }
 .button:hover { transform: translateY(-2px); }
 .button-primary { border: 1px solid #7593ff; color: #fff; background: #4269ed; box-shadow: 0 8px 24px #2449e431, inset 0 1px 1px #ffffff24; }
@@ -546,6 +552,8 @@ h2 { font-family: var(--heading); margin: 0; font-weight: 600; font-size: clamp(
   .hero h1 { font-size: clamp(40px, 10vw, 58px); letter-spacing: -.068em; margin-bottom: 19px; }
   .hero-copy > p { font-size: 14px; line-height: 1.8; margin-bottom: 25px; }
   .hero-actions { gap: 9px; }
+  .profile-links { margin-top: 17px; gap: 7px; }
+  .profile-link { padding: 8px 9px; gap: 6px; }
   .button { padding: 11px 14px; min-height: 49px; font-size: 12px; gap: 9px; }
   .hero-art { position: relative; order: 2; height: 330px; width: calc(100% + 36px); right: auto; margin: -3px -18px 0; }
   .hero-image { object-position: 64% 52%; }

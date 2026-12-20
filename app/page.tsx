@@ -4,7 +4,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import Image from 'next/image';
 import {
   ArrowDownRight, ArrowRight, ArrowUpRight, Braces, BrainCircuit, Check, ChevronDown,
-  BarChart3, CircleDot, Code2, Database, Layers3, LoaderCircle, Menu, MessageSquare, Network,
+  BarChart3, BriefcaseBusiness, CircleDot, Code2, Database, Download, GitBranch, Layers3, LoaderCircle, Menu, MessageSquare, Network,
   Send, ShieldCheck, Tags, Workflow, X,
 } from 'lucide-react';
 import TrainingLab from '../components/training-lab';
@@ -67,6 +67,12 @@ const navigation = [
   { label: 'AI future', href: '#ai-future' },
   { label: 'My approach', href: '#approach' },
   { label: 'Hobbies', href: '#hobbies' },
+];
+
+const profileLinks = [
+  { label: 'LinkedIn', href: '', icon: BriefcaseBusiness, download: false },
+  { label: 'GitHub', href: '', icon: GitBranch, download: false },
+  { label: 'Download CV', href: '', icon: Download, download: true },
 ];
 
 const questions = [
@@ -189,6 +195,19 @@ export default function Home() {
             <div className="hero-actions">
               <a className="button button-primary" href="#contact">Let&apos;s collaborate <ArrowUpRight size={19} /></a>
               <a className="button button-secondary" href="#solutions">Explore my work <ArrowDownRight size={18} /></a>
+            </div>
+            <div className="profile-links" role="group" aria-label="Professional profiles and CV">
+              {profileLinks.map(({ label, href, icon: Icon, download }) => href ? (
+                <a key={label} className="profile-link" href={href} download={download || undefined} target={download ? undefined : '_blank'} rel={download ? undefined : 'noopener noreferrer'}>
+                  <Icon size={17} aria-hidden="true" />{label}
+                  {!download && <ArrowUpRight size={13} className="profile-link-arrow" aria-hidden="true" />}
+                </a>
+              ) : (
+                <span key={label} className="profile-link" role="link" aria-disabled="true" title="Coming soon">
+                  <Icon size={17} aria-hidden="true" />{label}
+                  {!download && <ArrowUpRight size={13} className="profile-link-arrow" aria-hidden="true" />}
+                </span>
+              ))}
             </div>
           </div>
         </div>
