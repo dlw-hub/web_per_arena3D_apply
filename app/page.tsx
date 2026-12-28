@@ -9,11 +9,9 @@ import {
 } from 'lucide-react';
 import TrainingLab from '../components/training-lab';
 import ProductIdeas from '../components/product-ideas';
-import HeroOrb from '../components/hero-orb';
 import ModelLandscape from '../components/model-landscape';
 import AiFuture from '../components/ai-future';
 import PersonalLife from '../components/personal-life';
-import Recommendations from '../components/recommendations';
 
 const services = [
   {
@@ -187,11 +185,10 @@ export default function Home() {
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-grid" aria-hidden="true" />
         <div className="shell hero-inner">
-          <HeroOrb />
           <div className="hero-copy">
-            <div className="eyebrow hero-eyebrow"><span className="signal-dot" /> SOFTWARE ENGINEERING &amp; AI MODEL TRAINING</div>
-            <h1 id="hero-title">Hi, I&apos;m Darren.<br /><span className="hero-gradient">Building with AI.</span></h1>
-            <p>I work at the intersection of software engineering and artificial intelligence, with a focus on AI model training, intelligent applications, and digital marketplaces.</p>
+            <div className="eyebrow hero-eyebrow"><span className="signal-dot" /> HI, I&apos;M DARREN &mdash; SOFTWARE ENGINEER</div>
+            <h1 id="hero-title">Teaching machines<br /><span className="hero-gradient">to think twice.</span></h1>
+            <p>I spend my time judging model answers, labeling data, and turning what I learn into apps and marketplaces that people can use.</p>
             <div className="hero-actions">
               <a className="button button-primary" href="#contact">Let&apos;s collaborate <ArrowUpRight size={19} /></a>
               <a className="button button-secondary" href="#solutions">Explore my work <ArrowDownRight size={18} /></a>
@@ -210,6 +207,7 @@ export default function Home() {
               ))}
             </div>
           </div>
+          <div className="hero-photo"><Image src="/darren-portrait.webp" alt="Darren standing in a navy suit" width={1024} height={1536} preload sizes="(max-width: 600px) 80vw, 400px" /></div>
         </div>
         <div className="shell hero-bottom">
           <span className="hero-bottom-label">MY FOCUS</span>
@@ -222,7 +220,7 @@ export default function Home() {
 
       <section className="section about-section" id="about">
         <div className="shell about-panel">
-          <div className="about-photo"><Image src="/darren-speaking.webp" alt="Darren presenting an AI training and inference project to an audience" fill sizes="(max-width: 600px) 100vw, 55vw" className="about-personal-image" /><div className="about-photo-caption"><span className="signal-dot" /> AI &amp; software engineering</div></div>
+          <div className="about-photo"><Image src="/darren-team.webp" alt="Darren talking through an idea with four others around a table of laptops" fill sizes="(max-width: 600px) 100vw, 55vw" className="about-personal-image" /><div className="about-photo-caption"><span className="signal-dot" /> AI &amp; software engineering</div></div>
           <div className="about-copy"><div className="eyebrow section-eyebrow"><span /> ABOUT ME</div><h2>Driven by curiosity.<br />Built around AI.</h2><p>I&apos;m Darren, a software engineer interested in the intersection of human intelligence and emerging technology. My focus is on thoughtful AI training, practical applications, and digital experiences built around people.</p><p>I enjoy exploring new technologies, turning ideas into practical projects, and sharing what I learn along the way.</p><a className="text-link" href="#hobbies">Get to know me <ArrowUpRight size={17} /></a></div>
         </div>
       </section>
@@ -347,8 +345,6 @@ export default function Home() {
 
       <PersonalLife />
 
-      <Recommendations />
-
       <section className="section faq-section" id="faq">
         <div className="shell faq-grid">
           <div className="faq-heading"><div className="eyebrow section-eyebrow"><span /> COMMON QUESTIONS</div><h2>Let's answer<br />your questions.</h2><p>Learn more about my work, interests, and how we can collaborate.</p><a className="text-link" href="#contact">Have another question? <ArrowUpRight size={17} /></a></div>
@@ -370,7 +366,7 @@ export default function Home() {
         </div>
       </section>
 
-      <footer className="footer"><div className="shell footer-main"><div><Logo /><p>Software engineering &amp; artificial intelligence.</p></div><nav aria-label="Footer navigation">{navigation.map((item) => <a key={item.href} href={item.href}>{item.label}</a>)}<a href="#recommendations">Recommendations</a><a href="#faq">FAQs</a><a href="#contact">Contact</a></nav><a className="back-top" href="#home" aria-label="Back to top"><ArrowUpRight size={20} /></a></div><div className="shell footer-bottom"><span>© {new Date().getFullYear()} Darren. All rights reserved.</span><span>Designed for a more intelligent future.</span></div></footer>
+      <footer className="footer"><div className="shell footer-main"><div><Logo /><p>Software engineering &amp; artificial intelligence.</p></div><nav aria-label="Footer navigation">{navigation.map((item) => <a key={item.href} href={item.href}>{item.label}</a>)}<a href="#faq">FAQs</a><a href="#contact">Contact</a></nav><a className="back-top" href="#home" aria-label="Back to top"><ArrowUpRight size={20} /></a></div><div className="shell footer-bottom"><span>© {new Date().getFullYear()} Darren. All rights reserved.</span><span>Designed and built by Darren.</span></div></footer>
     </main>
   );
 }

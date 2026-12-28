@@ -1,11 +1,13 @@
 import Image from 'next/image';
-import { Camera, Code2, Compass, Trophy } from 'lucide-react';
+import { Bike, Camera, Basketball, Flag, Snowflake, Trophy } from 'lucide-react';
 
 const hobbies = [
-  { name: 'Exploring the outdoors', description: 'Finding fresh perspectives through new places, nature, and time by the water.', image: '/darren-coast.webp', alt: 'Darren photographed by the sea', icon: Compass, className: 'hobby-outdoors', sizes: '(max-width: 650px) 100vw, (max-width: 940px) 50vw, 40vw' },
-  { name: 'Tennis', description: 'Staying active, practicing focus, and finding balance on the court.', image: '/hobby-tennis-cap.webp', alt: 'AI-generated portrait of Darren wearing a backwards cap and holding a tennis racket', icon: Trophy, className: 'hobby-tennis', sizes: '(max-width: 650px) 100vw, 35vw' },
+  { name: 'Cycling', description: 'Long rides along the river, at my own pace.', image: '/hobby-cycling.webp', alt: 'Darren in a helmet standing with a road bike on a riverside path', icon: Bike, className: 'hobby-cycling', sizes: '(max-width: 650px) 100vw, 35vw' },
+  { name: 'Tennis', description: 'Staying active, practicing focus, and finding balance on the court.', image: '/hobby-tennis-cap.webp', alt: 'Darren wearing a backwards cap and holding a tennis racket', icon: Trophy, className: 'hobby-tennis', sizes: '(max-width: 650px) 100vw, 35vw' },
   { name: 'Photography', description: 'Noticing light, details, and moments worth capturing.', image: '/hobby-photography-original.webp', alt: 'Darren holding a camera with a wide-angle lens outdoors', icon: Camera, className: 'hobby-photography', sizes: '(max-width: 650px) 100vw, 35vw' },
-  { name: 'Creative coding', description: 'Exploring new tools, experimenting with code, and bringing small ideas to life.', image: '/hobby-coding-dual-monitors.webp', alt: 'AI-generated portrait of Darren coding at a lived-in wooden workstation with a laptop, two monitors, and an external keyboard', icon: Code2, className: 'hobby-coding', sizes: '(max-width: 650px) 100vw, 55vw' },
+  { name: 'Basketball', description: 'Pickup games, quick passes, and a fist bump after a good play.', image: '/hobby-basketball.webp', alt: 'Darren holding a basketball and sharing a fist bump on an outdoor court', icon: Basketball, className: 'hobby-basketball', sizes: '(max-width: 650px) 100vw, 35vw' },
+  { name: 'Golf', description: 'Unhurried rounds and good company on the course.', image: '/hobby-golf.webp', alt: 'Darren holding a golf club with three others on a golf course', icon: Flag, className: 'hobby-golf', sizes: '(max-width: 650px) 100vw, 35vw' },
+  { name: 'Skiing', description: 'Cold air, mountain views, and time on the slopes with others.', image: '/hobby-skiing.webp', alt: 'Darren in ski gear with three others on a snowy slope', icon: Snowflake, className: 'hobby-skiing', sizes: '(max-width: 650px) 100vw, 35vw' },
 ];
 
 export default function PersonalLife() {
