@@ -4,7 +4,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import Image from 'next/image';
 import {
   ArrowDownRight, ArrowRight, ArrowUpRight, Braces, BrainCircuit, Check, ChevronDown,
-  BarChart3, BriefcaseBusiness, CircleDot, Code2, Database, Download, GitBranch, Layers3, LoaderCircle, Menu, MessageSquare, Network,
+  BarChart3, CircleDot, Code2, Database, Layers3, LoaderCircle, Menu, MessageSquare, Network,
   Send, ShieldCheck, Tags, Workflow, X,
 } from 'lucide-react';
 import TrainingLab from '../components/training-lab';
@@ -20,7 +20,7 @@ const services = [
     icon: BrainCircuit,
     description: 'Expert human feedback, high-quality training data, and rigorous evaluation for more capable, reliable AI models.',
     tags: ['Data annotation', 'RLHF', 'Model evaluation', 'AI training tasks'],
-    detail: 'From labeling and ranking to thoughtful response evaluation, I work on the human signals that make models more useful.',
+    detail: 'From labeling and ranking to thoughtful response evaluation, we work on the human signals that make models more useful.',
   },
   {
     title: 'AI-powered applications',
@@ -28,7 +28,7 @@ const services = [
     icon: Code2,
     description: 'Purpose-built software that puts AI to work in real workflows, with intuitive interfaces and thoughtful engineering.',
     tags: ['LLM integration', 'AI agents', 'Web applications', 'Automation'],
-    detail: 'I turn ideas into practical AI-enabled products, from an early prototype to a scalable application.',
+    detail: 'We turn ideas into practical AI-enabled products, from an early prototype to a scalable application.',
   },
   {
     title: 'Digital marketplaces',
@@ -36,7 +36,7 @@ const services = [
     icon: Network,
     description: 'Platforms that connect people, businesses, and opportunities through intelligent systems and seamless experiences.',
     tags: ['Marketplace platforms', 'Matching systems', 'Workflow tools', 'Platform engineering'],
-    detail: 'I explore digital platforms that make it easier for the right people and opportunities to find each other.',
+    detail: 'We explore digital platforms that make it easier for the right people and opportunities to find each other.',
   },
 ];
 
@@ -63,29 +63,23 @@ const navigation = [
   { label: 'AI training', href: '#training-examples' },
   { label: 'Products', href: '#product-ideas' },
   { label: 'AI future', href: '#ai-future' },
-  { label: 'My approach', href: '#approach' },
+  { label: 'Our approach', href: '#approach' },
   { label: 'Hobbies', href: '#hobbies' },
 ];
 
-const profileLinks = [
-  { label: 'LinkedIn', href: '', icon: BriefcaseBusiness, download: false },
-  { label: 'GitHub', href: '', icon: GitBranch, download: false },
-  { label: 'Download CV', href: '', icon: Download, download: true },
-];
-
 const questions = [
-  { question: 'What kinds of AI training work do you focus on?', answer: 'My focus includes response evaluation, data annotation, human preference feedback, coding and reasoning tasks, and multimodal evaluation. We can discuss the expertise and quality requirements for your particular project.' },
-  { question: 'Can you help me build an AI-powered application?', answer: 'Yes. I can help shape your idea, design the user experience, and build an application that integrates AI into a practical workflow, from an initial prototype through further development.' },
-  { question: 'What types of marketplaces are you interested in?', answer: 'I focus on digital platforms that connect people, businesses, and opportunities. Examples include talent marketplaces, matching platforms, and tools that support discovery and project workflows.' },
-  { question: 'How do you approach quality in AI training?', answer: 'I start by understanding the task and its evaluation criteria, then focus on consistent human judgment, clear feedback, and reviewing results as the work evolves.' },
-  { question: 'How can I collaborate with you?', answer: 'Tell me about your goals, the type of support you need, and any relevant requirements using the inquiry form. We can then discuss a suitable scope and next steps together.' },
+  { question: 'What kinds of AI training work do you focus on?', answer: 'Our focus includes response evaluation, data annotation, human preference feedback, coding and reasoning tasks, and multimodal evaluation. We can discuss the expertise and quality requirements for your particular project.' },
+  { question: 'Can you help us build an AI-powered application?', answer: 'Yes. We can help shape your idea, design the user experience, and build an application that integrates AI into a practical workflow, from an initial prototype through further development.' },
+  { question: 'What types of marketplaces are you interested in?', answer: 'We focus on digital platforms that connect people, businesses, and opportunities. Examples include talent marketplaces, matching platforms, and tools that support discovery and project workflows.' },
+  { question: 'How do you approach quality in AI training?', answer: 'We start by understanding the task and its evaluation criteria, then focus on consistent human judgment, clear feedback, and reviewing results as the work evolves.' },
+  { question: 'How can we work with Altivo?', answer: 'Tell us about your goals, the type of support you need, and any relevant requirements using the inquiry form. We can then discuss a suitable scope and next steps together.' },
 ];
 
 function Logo() {
   return (
-    <a className="brand" href="#home" aria-label="Darren home">
+    <a className="brand" href="#home" aria-label="Altivo home">
       <span className="brand-mark" aria-hidden="true"><i /><i /><i /><i /></span>
-      <span>DARREN<span className="brand-period">.</span></span>
+      <span>ALTIVO<span className="brand-period">.</span></span>
     </a>
   );
 }
@@ -186,31 +180,17 @@ export default function Home() {
         <div className="hero-grid" aria-hidden="true" />
         <div className="shell hero-inner">
           <div className="hero-copy">
-            <div className="eyebrow hero-eyebrow"><span className="signal-dot" /> HI, I&apos;M DARREN &mdash; SOFTWARE ENGINEER</div>
+            <div className="eyebrow hero-eyebrow"><span className="signal-dot" /> HI, WE&apos;RE ALTIVO &mdash; SOFTWARE &amp; AI TEAM</div>
             <h1 id="hero-title">Teaching machines<br /><span className="hero-gradient">to think twice.</span></h1>
-            <p>I spend my time judging model answers, labeling data, and turning what I learn into apps and marketplaces that people can use.</p>
+            <p>We spend our time judging model answers, labeling data, and turning what we learn into apps and marketplaces that people can use.</p>
             <div className="hero-actions">
               <a className="button button-primary" href="#contact">Let&apos;s collaborate <ArrowUpRight size={19} /></a>
-              <a className="button button-secondary" href="#solutions">Explore my work <ArrowDownRight size={18} /></a>
-            </div>
-            <div className="profile-links" role="group" aria-label="Professional profiles and CV">
-              {profileLinks.map(({ label, href, icon: Icon, download }) => href ? (
-                <a key={label} className="profile-link" href={href} download={download || undefined} target={download ? undefined : '_blank'} rel={download ? undefined : 'noopener noreferrer'}>
-                  <Icon size={17} aria-hidden="true" />{label}
-                  {!download && <ArrowUpRight size={13} className="profile-link-arrow" aria-hidden="true" />}
-                </a>
-              ) : (
-                <span key={label} className="profile-link" role="link" aria-disabled="true" title="Coming soon">
-                  <Icon size={17} aria-hidden="true" />{label}
-                  {!download && <ArrowUpRight size={13} className="profile-link-arrow" aria-hidden="true" />}
-                </span>
-              ))}
+              <a className="button button-secondary" href="#solutions">Explore our work <ArrowDownRight size={18} /></a>
             </div>
           </div>
-          <div className="hero-photo"><Image src="/darren-portrait.webp" alt="Darren standing in a navy suit" width={1024} height={1536} preload sizes="(max-width: 600px) 80vw, 400px" /></div>
         </div>
         <div className="shell hero-bottom">
-          <span className="hero-bottom-label">MY FOCUS</span>
+          <span className="hero-bottom-label">OUR FOCUS</span>
           <div><BrainCircuit size={19} /> <span>Model training</span></div>
           <div><Database size={19} /> <span>Data quality</span></div>
           <div><Braces size={19} /> <span>AI applications</span></div>
@@ -220,16 +200,16 @@ export default function Home() {
 
       <section className="section about-section" id="about">
         <div className="shell about-panel">
-          <div className="about-photo"><Image src="/darren-team.webp" alt="Darren talking through an idea with four others around a table of laptops" fill sizes="(max-width: 600px) 100vw, 55vw" className="about-personal-image" /><div className="about-photo-caption"><span className="signal-dot" /> AI &amp; software engineering</div></div>
-          <div className="about-copy"><div className="eyebrow section-eyebrow"><span /> ABOUT ME</div><h2>Driven by curiosity.<br />Built around AI.</h2><p>I&apos;m Darren, a software engineer interested in the intersection of human intelligence and emerging technology. My focus is on thoughtful AI training, practical applications, and digital experiences built around people.</p><p>I enjoy exploring new technologies, turning ideas into practical projects, and sharing what I learn along the way.</p><a className="text-link" href="#hobbies">Get to know me <ArrowUpRight size={17} /></a></div>
+          <div className="about-photo"><Image src="/darren-team.webp" alt="The Altivo team talking through an idea around a table of laptops" fill sizes="(max-width: 600px) 100vw, 55vw" className="about-personal-image" /><div className="about-photo-caption"><span className="signal-dot" /> AI &amp; software engineering</div></div>
+          <div className="about-copy"><div className="eyebrow section-eyebrow"><span /> ABOUT ME</div><h2>Driven by curiosity.<br />Built around AI.</h2><p>We&apos;re Altivo, a team of software engineers interested in the intersection of human intelligence and emerging technology. Our focus is on thoughtful AI training, practical applications, and digital experiences built around people.</p><p>We enjoy exploring new technologies, turning ideas into practical projects, and sharing what we learn along the way.</p><a className="text-link" href="#hobbies">Get to know us <ArrowUpRight size={17} /></a></div>
         </div>
       </section>
 
       <section className="section solutions-section" id="solutions">
         <div className="shell">
           <div className="section-heading">
-            <div><div className="eyebrow section-eyebrow"><span /> MY EXPERTISE</div><h2>Intelligence, <br className="desktop-break" />put to work.</h2></div>
-            <p>From the human feedback behind great models to the software people use every day, I explore three connected areas of AI and engineering.</p>
+            <div><div className="eyebrow section-eyebrow"><span /> OUR EXPERTISE</div><h2>Intelligence, <br className="desktop-break" />put to work.</h2></div>
+            <p>From the human feedback behind great models to the software people use every day, we explore three connected areas of AI and engineering.</p>
           </div>
           <div className="service-grid">
             {services.map((service, index) => {
@@ -330,8 +310,8 @@ export default function Home() {
       <section className="section approach-section" id="approach">
         <div className="shell">
           <div className="section-heading approach-heading">
-            <div><div className="eyebrow section-eyebrow"><span /> HOW I WORK</div><h2>Built with purpose.<br />Refined with insight.</h2></div>
-            <p>I combine human judgment, technical execution, and continuous feedback throughout the AI development lifecycle.</p>
+            <div><div className="eyebrow section-eyebrow"><span /> HOW WE WORK</div><h2>Built with purpose.<br />Refined with insight.</h2></div>
+            <p>We combine human judgment, technical execution, and continuous feedback throughout the AI development lifecycle.</p>
           </div>
           <div className="process-grid">
             {processSteps.map((step, index) => {
@@ -347,18 +327,18 @@ export default function Home() {
 
       <section className="section faq-section" id="faq">
         <div className="shell faq-grid">
-          <div className="faq-heading"><div className="eyebrow section-eyebrow"><span /> COMMON QUESTIONS</div><h2>Let's answer<br />your questions.</h2><p>Learn more about my work, interests, and how we can collaborate.</p><a className="text-link" href="#contact">Have another question? <ArrowUpRight size={17} /></a></div>
-          <div className="faq-list">{questions.map((item) => <details className="faq-item" name="darren-faq" key={item.question}><summary>{item.question}<span className="faq-chevron"><ChevronDown size={19} /></span></summary><p>{item.answer}</p></details>)}</div>
+          <div className="faq-heading"><div className="eyebrow section-eyebrow"><span /> COMMON QUESTIONS</div><h2>Let's answer<br />your questions.</h2><p>Learn more about our work, interests, and how we can collaborate.</p><a className="text-link" href="#contact">Have another question? <ArrowUpRight size={17} /></a></div>
+          <div className="faq-list">{questions.map((item) => <details className="faq-item" name="altivo-faq" key={item.question}><summary>{item.question}<span className="faq-chevron"><ChevronDown size={19} /></span></summary><p>{item.answer}</p></details>)}</div>
         </div>
       </section>
 
       <section className="section contact-section" id="contact">
         <div className="shell contact-grid">
-          <div className="contact-copy"><div className="eyebrow section-eyebrow"><span /> LET&apos;S CONNECT</div><h2>Let&apos;s build<br />what&apos;s <span>next.</span></h2><p>Have an AI training initiative, an application idea, or a marketplace you want to bring to life? I&apos;d love to hear about it.</p><div className="contact-status"><span className="signal-dot" /> Open to new collaborations</div>{contactEmail && <a href={`mailto:${contactEmail}`} className="text-link contact-email">{contactEmail} <ArrowUpRight size={17} /></a>}</div>
+          <div className="contact-copy"><div className="eyebrow section-eyebrow"><span /> LET&apos;S CONNECT</div><h2>Let&apos;s build<br />what&apos;s <span>next.</span></h2><p>Have an AI training initiative, an application idea, or a marketplace you want to bring to life? We&apos;d love to hear about it.</p><div className="contact-status"><span className="signal-dot" /> Open to new collaborations</div>{contactEmail && <a href={`mailto:${contactEmail}`} className="text-link contact-email">{contactEmail} <ArrowUpRight size={17} /></a>}</div>
           <form className="contact-form" onSubmit={sendInquiry} onChange={() => setSubmission(null)} aria-busy={sending}>
             <div className="form-row"><label>Your name<input autoComplete="name" name="name" required maxLength={100} disabled={sending} placeholder="Jane Smith" /></label><label>Email address<input type="email" autoComplete="email" name="email" required maxLength={254} disabled={sending} placeholder="jane@company.com" /></label></div>
             <label>What are you interested in?<span className="select-wrap"><select name="service" required value={selectedService} disabled={sending} onChange={(event) => chooseService(event.target.value)}><option value="" disabled>Select a service</option>{services.map((service) => <option key={service.title}>{service.title}</option>)}<option>Other collaboration</option></select><ChevronDown size={17} /></span></label>
-            <label>Tell me about your project<textarea name="message" rows={4} required maxLength={5000} disabled={sending} placeholder="A little about what you're building…" /></label>
+            <label>Tell us about your project<textarea name="message" rows={4} required maxLength={5000} disabled={sending} placeholder="A little about what you're building…" /></label>
             <div className="contact-honeypot" aria-hidden="true"><label>Website<input name="website" autoComplete="off" tabIndex={-1} /></label></div>
             <button className="button button-primary form-submit" type="submit" disabled={sending}>{sending ? 'Sending message…' : 'Send message'} {sending ? <LoaderCircle className="send-spinner" size={19} /> : <Send size={18} />}</button>
             {submission && <div className={`contact-feedback contact-feedback-${submission.kind}`} role={submission.kind === 'error' ? 'alert' : 'status'}>{submission.kind === 'success' && <Check size={20} />}<p>{submission.message}</p></div>}
@@ -366,7 +346,7 @@ export default function Home() {
         </div>
       </section>
 
-      <footer className="footer"><div className="shell footer-main"><div><Logo /><p>Software engineering &amp; artificial intelligence.</p></div><nav aria-label="Footer navigation">{navigation.map((item) => <a key={item.href} href={item.href}>{item.label}</a>)}<a href="#faq">FAQs</a><a href="#contact">Contact</a></nav><a className="back-top" href="#home" aria-label="Back to top"><ArrowUpRight size={20} /></a></div><div className="shell footer-bottom"><span>© {new Date().getFullYear()} Darren. All rights reserved.</span><span>Designed and built by Darren.</span></div></footer>
+      <footer className="footer"><div className="shell footer-main"><div><Logo /><p>Software engineering &amp; artificial intelligence.</p></div><nav aria-label="Footer navigation">{navigation.map((item) => <a key={item.href} href={item.href}>{item.label}</a>)}<a href="#faq">FAQs</a><a href="#contact">Contact</a></nav><a className="back-top" href="#home" aria-label="Back to top"><ArrowUpRight size={20} /></a></div><div className="shell footer-bottom"><span>© {new Date().getFullYear()} Altivo. All rights reserved.</span><span>Designed and built by Altivo.</span></div></footer>
     </main>
   );
 }

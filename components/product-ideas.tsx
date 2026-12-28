@@ -66,7 +66,7 @@ export default function ProductIdeas({ onChooseService }: { onChooseService: (se
   return (
     <section className="section product-section" id="product-ideas">
       <div className="shell">
-        <div className="section-heading"><div><div className="eyebrow section-eyebrow"><span /> APPLICATION &amp; MARKETPLACE CONCEPTS</div><h2>From AI ideas<br />to real products.</h2></div><p>Explore a few of the intelligent software and digital platform concepts I&apos;m interested in developing.</p></div>
+        <div className="section-heading"><div><div className="eyebrow section-eyebrow"><span /> APPLICATION &amp; MARKETPLACE CONCEPTS</div><h2>From AI ideas<br />to real products.</h2></div><p>Explore a few of the intelligent software and digital platform concepts we&apos;re interested in developing.</p></div>
         <div className="product-tabs" aria-label="Explore product concepts">
           {ideas.map((item, index) => { const Icon = item.icon; return <button key={item.name} type="button" className={activeIdea === index ? 'product-tab product-tab-active' : 'product-tab'} aria-pressed={activeIdea === index} onClick={() => setActiveIdea(index)}><Icon size={19} strokeWidth={1.7} /> {item.name}</button>; })}
         </div>
